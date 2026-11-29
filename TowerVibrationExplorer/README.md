@@ -1,6 +1,6 @@
 # Offshore Wind Turbine Tower Vibration Explorer
 
-Chibuzor Victor Obih · Mechanical engineering portfolio · REM PLUS2
+Chibuzor Victor Obih · Mechanical engineering portfolio
 
 ## Run the app
 
