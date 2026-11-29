@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offshore Wind Turbine Tower Vibration Explorer</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="model.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <p class="context">REM PLUS2 · Mechanical engineering portfolio</p>
+    <h1>Offshore Wind Turbine<br>Tower Vibration Explorer</h1>
+    <p>Compare the tower’s first bending frequency with rotor and blade-passing excitation.</p>
+  </div>
+</header>
+<main class="wrap workspace">
+  <aside class="panel controls">
+    <h2>Model inputs</h2>
+    <label for="preset">Example scenario</label>
+    <select id="preset">
+      <option value="reference">5 MW reference-inspired tower</option>
+      <option value="crossing">3P crossing demonstration</option>
+      <option value="short">Shorter tower comparison</option>
+      <option value="custom">Custom inputs</option>
+    </select>
+    <form id="inputs"></form>
+    <p id="error" role="status" hidden></p>
+  </aside>
+  <section class="results" aria-label="Model results">
+    <div class="metrics" id="metrics" aria-live="polite"></div>
+    <section class="panel">
+      <div class="heading">
+        <h2>Campbell diagram</h2>
+        <button id="download" type="button">Download CSV</button>
+      </div>
+      <p class="muted">Shaded band marks the selected frequency margin around the first bending mode.</p>
+      <div id="campbell"></div>
+      <div id="legend" class="legend"></div>
+      <div class="speed">
+        <label for="speed">Inspect rotor speed <output id="speed-value" for="speed"></output></label>
+        <input id="speed" type="range" aria-describedby="inspection">
+        <p id="inspection" class="muted"></p>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Frequency separation</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Order</th><th scope="col">Crossing</th><th scope="col">Within margin</th><th scope="col">Min. separation</th></tr></thead>
+          <tbody id="crossings"></tbody>
+        </table>
+      </div>
+    </section>
+    <div class="details">
+      <section class="panel"><h2>First mode shape</h2><p class="muted">Assumed shape, normalized to unit tip deflection.</p><div id="mode"></div></section>
+      <section class="panel"><h2>Top mass sensitivity</h2><p class="muted">Change in first frequency for ±20% rotor–nacelle mass.</p><div id="sensitivity"></div></section>
+    </div>
+    <details class="panel">
+      <summary>Model assumptions and references</summary>
+      <p>The model uses a fixed-base Euler–Bernoulli cantilever with linearly tapered tubular geometry, distributed tower mass and a point mass for the rotor–nacelle assembly. The Rayleigh quotient estimates the first bending frequency from a static tip-load shape.</p>
+      <p>Frequency separation is expressed relative to the estimated natural frequency. The selected margin is an exploratory threshold. The amplification readout assumes a linear, harmonically forced single mode and reports a dimensionless ratio relative to its static deflection.</p>
+      <p>This educational model excludes soil and foundation flexibility, platform motion, hydrodynamic loads, aerodynamic coupling, rotor inertia and geometric stiffness. See the README for equations and verification.</p>
+      <p>The reference-inspired example uses turbine dimensions, rotor–nacelle mass and speed values from the NREL baseline. Its linear wall taper and other scenario choices are documented in the README. <a href="https://www.nrel.gov/docs/fy09osti/38060.pdf">NREL 5 MW reference turbine report</a></p>
+    </details>
+  </section>
+</main>
+<footer class="wrap">Chibuzor Victor Obih · REM PLUS2 portfolio project</footer>
+</body>
+</html>
